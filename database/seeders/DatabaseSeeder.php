@@ -3,23 +3,38 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        User::updateOrCreate(
+            ['email' => 'admin@ecopulse.id'],
+            ['name' => 'Anggota 1 (Admin Zona)', 'role' => 'admin', 'password' => Hash::make('password')]
+        );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        User::updateOrCreate(
+            ['email' => 'warga@ecopulse.id'],
+            ['name' => 'Anggota 2 (Warga Pelapor)', 'role' => 'warga', 'password' => Hash::make('password')]
+        );
+
+        User::updateOrCreate(
+            ['email' => 'koordinator@ecopulse.id'],
+            ['name' => 'Anggota 3 (Koordinator DLH)', 'role' => 'koordinator', 'password' => Hash::make('password')]
+        );
+
+        User::updateOrCreate(
+            ['email' => 'petugas@ecopulse.id'],
+            ['name' => 'Anggota 4 (Petugas Lapangan)', 'role' => 'petugas', 'password' => Hash::make('password')]
+        );
+
+        $this->call([
+            EcoZoneSeeder::class,
+            EnvironmentalReportSeeder::class,
+            CleanupTaskSeeder::class,
+            RestorationLogSeeder::class,
         ]);
     }
 }
